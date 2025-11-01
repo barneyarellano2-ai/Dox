@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>BYPASSER</title>
+  <style>
+    :root{
+      --bg:#020004; --muted:#b8b0c8; --glow:0 6px 30px rgba(212,175,55,0.12);
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+    }
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(212,175,55,0.03), transparent),
+        radial-gradient(900px 600px at 90% 90%, rgba(138,182,255,0.02), transparent),
+        var(--bg);
+      color:#eae6ff; display:flex; align-items:center; justify-content:center; padding:24px;
+    }
+    .card{width:100%; max-width:540px; border-radius:14px; padding:28px; background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(212,175,55,0.08); box-shadow:var(--glow)}
+    h1{margin:0 0 8px 0; font-size:40px; text-transform:uppercase; text-align:center; background:linear-gradient(90deg,#d4af37,#aa78ff); -webkit-background-clip:text; color:transparent;}
+    .subtitle{ text-align:center; color:var(--muted); margin-bottom:18px; font-weight:600; }
+    label{display:block; font-weight:700; color:var(--muted); margin-bottom:8px; font-size:12px;}
+    textarea.input{width:100%; padding:12px; border-radius:10px; border:1px solid rgba(212,175,55,0.06); background:rgba(255,255,255,0.01); color:#efe9ff; box-sizing:border-box; font-size:14px; resize:vertical;}
+    .actions{display:flex; gap:12px; margin-top:14px;}
+    .btn{padding:12px 16px; border-radius:10px; cursor:pointer; font-weight:700; border:1px solid rgba(212,175,55,0.12)}
+    .btn.primary{background:linear-gradient(90deg,#d4af37,#aa78ff); color:#090607; border:none}
+    .btn.ghost{background:transparent; color:var(--muted)}
+    .banner{
+      margin-top:14px;
+      padding:12px;
+      border-radius:10px;
+      background:linear-gradient(90deg, rgba(255,235,180,0.03), rgba(255,235,180,0.02));
+      border:1px solid rgba(212,175,55,0.12);
+      color:#fff;
+      font-weight:700;
+      text-align:center;
+    }
+    .warning{
+      margin-top:10px;
+      padding:10px;
+      border-radius:8px;
+      background: rgba(255,40,40,0.06);
+      color:#ffd7d7;
+      border:1px solid rgba(255,40,40,0.08);
+      font-size:13px;
+    }
+    footer{margin-top:12px; text-align:center; font-size:12px; color:var(--muted)}
+    .modal-backdrop{position:fixed; inset:0; display:none; align-items:center; justify-content:center; background:linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));}
+    .modal{width:90%; max-width:520px; padding:18px; border-radius:10px; background:#0b0710; color:#e8e2ff; border:1px solid rgba(212,175,55,0.08)}
+  </style>
+</head>
+<body>
+  <main class="card" role="main" aria-labelledby="title">
+    <h1 id="title">BYPASSER</h1>
+    <div class="subtitle">for educational purposes</div>
+
+    <!-- Prominent required safety warning (cannot be removed) -->
+    <div class="warning" role="alert">
+      IMPORTANT — Do NOT paste real cookies, credentials, or secrets here. This page will never send, store, or transmit any entered data.
+    </div>
+
+    <div style="margin-top:14px;">
+      <label for="cookie"><strong>Paste working cookies (for educational purposes)</strong></label>
+      <textarea id="cookie" class="input" rows="5" placeholder="Paste example or test cookie strings here (do NOT use real credentials)"></textarea>
+    </div>
+
+    <div class="actions">
+      <button class="btn primary" id="submitBtn">Submit</button>
+      <button class="btn ghost" id="clearBtn">Clear</button>
+    </div>
+
+    <div class="banner">
+      This page is local-only: nothing you enter will be transmitted off your device.
+    </div>
+
+    <footer>Designed to explain secure practices — do not misuse.</footer>
+  </main>
+
+  <div class="modal-backdrop" id="modal" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true">
+      <h2 id="modalTitle">Success</h2>
+      <p id="modalBody">Operation simulated successfully. No data was transmitted or saved.</p>
+      <div style="text-align:right; margin-top:12px;">
+        <button class="btn" id="closeModal">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Safety-first behavior: never transmit, never persist
+    const submitBtn = document.getElementById('submitBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const cookieEl = document.getElementById('cookie');
+    const modal = document.getElementById('modal');
+    const closeModal = document.getElementById('closeModal');
+
+    function showModal(title, body){
+      document.getElementById('modalTitle').textContent = title;
+      document.getElementById('modalBody').textContent = body;
+      modal.style.display = 'flex';
+      modal.setAttribute('aria-hidden','false');
+    }
+    function hideModal(){
+      modal.style.display = 'none';
+      modal.setAttribute('aria-hidden','true');
+    }
+
+    submitBtn.addEventListener('click', ()=>{
+      // Immediately clear input to prevent accidental retention
+      cookieEl.value = '';
+      // Show local-only success
+      showModal('Success', 'Operation simulated successfully. No data was transmitted or saved.');
+    });
+
+    clearBtn.addEventListener('click', ()=>{
+      cookieEl.value = '';
+    });
+
+    closeModal.addEventListener('click', hideModal);
+    modal.addEventListener('click', (e)=>{ if(e.target === modal) hideModal(); });
+    document.addEventListener('keydown', (e)=>{ if(e.key === 'Escape') hideModal(); });
+  </script>
+</body>
+</html>
